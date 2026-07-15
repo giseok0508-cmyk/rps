@@ -1,0 +1,2 @@
+package com.example.changemanager.repo;import com.example.changemanager.domain.*;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;
+public interface GitPushHistoryRepository extends JpaRepository<GitPushHistory,Long>{boolean existsByGitlabProjectIdAndCommitShaAndChangeRequestId(Long p,String s,Long id); List<GitPushHistory> findByChangeRequestIdOrderByPushedAtDesc(Long id); Optional<GitPushHistory> findFirstByChangeRequestIdOrderByPushedAtDesc(Long id);}

@@ -1,0 +1,5 @@
+package com.example.changemanager.domain;
+import jakarta.persistence.*;import java.time.*;
+@Entity public class ChangeStatusHistory{@Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(fetch=FetchType.LAZY,optional=false) private ChangeRequest changeRequest; @Enumerated(EnumType.STRING) private ChangeStatus previousStatus; @Enumerated(EnumType.STRING) private ChangeStatus newStatus; private String reason; private String changedBy; private LocalDateTime changedAt;
+public ChangeStatusHistory(){} public ChangeStatusHistory(ChangeRequest cr,ChangeStatus p,ChangeStatus n,String r,String b){changeRequest=cr;previousStatus=p;newStatus=n;reason=r;changedBy=b;changedAt=LocalDateTime.now();}
+public Long getId(){return id;} public ChangeStatus getPreviousStatus(){return previousStatus;} public ChangeStatus getNewStatus(){return newStatus;} public String getReason(){return reason;} public String getChangedBy(){return changedBy;} public LocalDateTime getChangedAt(){return changedAt;}}

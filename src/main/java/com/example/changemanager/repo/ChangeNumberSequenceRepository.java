@@ -1,0 +1,2 @@
+package com.example.changemanager.repo;import com.example.changemanager.domain.*;import jakarta.persistence.LockModeType;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;import java.util.*;
+public interface ChangeNumberSequenceRepository extends JpaRepository<ChangeNumberSequence,Integer>{@Lock(LockModeType.PESSIMISTIC_WRITE) @Query("select s from ChangeNumberSequence s where s.year=:year") Optional<ChangeNumberSequence> findByYearForUpdate(@Param("year") Integer year);}

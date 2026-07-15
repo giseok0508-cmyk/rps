@@ -1,0 +1,2 @@
+package com.example.changemanager.web;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import org.springframework.web.servlet.*;import java.util.*;
+@ControllerAdvice public class GlobalExceptionHandler{@ExceptionHandler(NoSuchElementException.class) ModelAndView notFound(){ModelAndView mv=new ModelAndView("error/404");mv.setStatus(HttpStatus.NOT_FOUND);return mv;}}

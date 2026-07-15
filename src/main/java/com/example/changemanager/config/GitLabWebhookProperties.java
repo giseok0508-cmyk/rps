@@ -1,0 +1,2 @@
+package com.example.changemanager.config;import org.springframework.boot.context.properties.ConfigurationProperties;import java.util.*;
+@ConfigurationProperties(prefix="gitlab.webhook") public class GitLabWebhookProperties{private String secret="local-secret"; private List<String> allowedBranches=List.of("main","master","release","release/*"); public String getSecret(){return secret;} public void setSecret(String s){secret=s;} public List<String> getAllowedBranches(){return allowedBranches;} public void setAllowedBranches(List<String> a){allowedBranches=a;}}
